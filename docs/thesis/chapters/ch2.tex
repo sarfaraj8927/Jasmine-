@@ -342,22 +342,21 @@ implementation asserts it on every shot
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=0.85]
-  \node[draw,rectangle,text width=2.0cm,align=center] (a) at (0,0) {Syndrome $s$};
-  \node[draw,rectangle,text width=2.2cm,align=center] (b) at (2.6,0) {BP Min-Sum ($\alpha$)};
-  \node[draw,rectangle,text width=2.0cm,align=center] (c) at (5.2,0) {Hard decision};
-  \node[draw,rectangle,text width=2.0cm,align=center] (d) at (7.8,0) {GE fill};
-  \node[draw,rectangle,text width=2.0cm,align=center] (e) at (10.4,0) {Logical labels};
-  \node[draw,rectangle,text width=2.0cm,align=center] (f) at (13.0,0) {Rules A / B / C};
+\begin{tikzpicture}[font=\small]
+  \node[draw,rectangle,minimum height=0.95cm,text width=1.7cm,align=center] (a) at (0,0) {Syndrome $s$};
+  \node[draw,rectangle,minimum height=0.95cm,text width=1.7cm,align=center] (b) at (2.5,0) {BP Min-Sum ($\alpha$)};
+  \node[draw,rectangle,minimum height=0.95cm,text width=1.7cm,align=center] (c) at (5.0,0) {Hard decision};
+  \node[draw,rectangle,minimum height=0.95cm,text width=1.7cm,align=center] (d) at (7.5,0) {GE fill};
+  \node[draw,rectangle,minimum height=0.95cm,text width=1.7cm,align=center] (e) at (10.0,0) {Logical labels};
+  \node[draw,rectangle,minimum height=0.95cm,text width=1.7cm,align=center] (f) at (12.5,0) {Rules A / B / C};
   \draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
   \draw[->] (d) -- (e); \draw[->] (e) -- (f);
-  \node[draw,rectangle,dashed,text width=2.6cm,align=center] (o) at (3.9,-1.7)
+  \node[draw,rectangle,dashed,minimum height=1.0cm,text width=2.4cm,align=center] (o) at (3.75,-2.0)
     {OSD-0 escalation\\(unconverged shots)};
-  \draw[dashed,->] (o.north) -- (3.9,-0.45);
-  \node at (3.9,-1.05) {\small non-converged};
-  \node[draw,rectangle,dashed,text width=2.6cm,align=center] (p) at (9.1,-1.7)
+  \draw[dashed,->] (o.north) -- (3.75,-0.95) -- (7.5,-0.95) -- (d.south);
+  \node[draw,rectangle,dashed,minimum height=1.0cm,text width=2.4cm,align=center] (p) at (10.0,-2.0)
     {OSD-list aggregation\\(Rule C)};
-  \draw[dashed,->] (p.north) -- (10.4,-1.2) -- (11.2,-0.4);
+  \draw[dashed,->] (p.north) -- (e.south);
 \end{tikzpicture}
 \caption{Decoder pipeline used throughout this thesis (per sector):
 normalised Min-Sum BP, GE-fill projection to a syndrome-consistent
