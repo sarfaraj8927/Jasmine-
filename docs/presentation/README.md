@@ -1,4 +1,4 @@
-# Dissertation presentation (Beamer)
+# Dissertation presentation (Beamer + editable PowerPoint)
 
 12-slide, 16:9 IEEE-style academic Beamer deck for Jasmine Sultana's
 M.Tech dissertation, *Joint Logical Decisions in Bivariate Bicycle Blocks*
@@ -9,6 +9,13 @@ conclusion, references and closing thanks, with VU palette and logo.
 
 - `main.tex` — slide source (exactly 12 frames, 16:9, VU palette + logo).
 - `main.pdf` — compiled deck (12 pages).
+- `main.pptx` — editable PowerPoint version of the same 12 slides: all
+  titles, body text, cards, pills, the 12-qubit grid, the slide-9 policy
+  table, the references, and the closing panel are native PowerPoint
+  text/shapes/tables (not flattened slide images). Only the four data
+  figures and the VU logo are embedded images, intact from the Beamer deck.
+- `make_pptx.py` — regenerates `main.pptx` from the same content/design
+  (figure PDFs in `figs/` are rendered to PNG and embedded).
 - `slide_blog.tex` / `slide_blog.pdf` — slide-by-slide technical
   companion for reading and presenting the deck (5-page A4 PDF, built
   from the LaTeX source).
@@ -23,6 +30,7 @@ conclusion, references and closing thanks, with VU palette and logo.
 cd docs/presentation
 tectonic main.tex
 tectonic slide_blog.tex
+python3 make_pptx.py   # editable PowerPoint deck -> main.pptx
 ```
 
 Regenerate the figures from the repository root:
